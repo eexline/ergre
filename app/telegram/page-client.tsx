@@ -1,26 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { apiClient } from '@/lib/api-client'
 import { FiCheck, FiUsers, FiClock, FiBarChart, FiZap, FiBarChart2 } from 'react-icons/fi'
 import { useTranslations } from '@/hooks/useTranslations'
 import Link from 'next/link'
 
-const FALLBACK_TELEGRAM = 'https://t.me/your_channel'
-
 export function TelegramPageClient() {
   const t = useTranslations()
-  const [telegramLink, setTelegramLink] = useState(FALLBACK_TELEGRAM)
-
-  useEffect(() => {
-    apiClient.getLinks()
-      .then((links) => {
-        if (links?.telegramChannel) setTelegramLink(links.telegramChannel)
-      })
-      .catch(() => {})
-  }, [])
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -53,16 +40,14 @@ export function TelegramPageClient() {
                   {t.home.hero.chooseMethod}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center max-w-2xl mx-auto">
-                  {/* Кнопка Telegram — ведёт в канал (та же ссылка, что в TelegramFunnel) */}
-                  <a
-                    href={telegramLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  {/* Кнопка Telegram */}
+                  <Link
+                    href="/telegram"
                     className="btn-telegram flex-1 px-6 py-4 md:px-8 md:py-5 text-base md:text-lg font-semibold shadow-2xl hover:scale-105 transition-transform duration-200 ease-out will-change-transform flex items-center justify-center gap-2"
                   >
                     <FiZap size={20} className="md:w-6 md:h-6" />
                     <span>{t.home.hero.ctaTelegram}</span>
-                  </a>
+                  </Link>
                   {/* Кнопка Веб-приложение */}
                   <Link
                     href="/app"
@@ -202,15 +187,13 @@ export function TelegramPageClient() {
                   <FiBarChart2 size={20} className="md:w-6 md:h-6" />
                   <span>{t.home.hero.ctaWebApp}</span>
                 </Link>
-                <a
-                  href={telegramLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/telegram"
                   className="btn-telegram-light px-6 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold shadow-2xl hover:scale-105 transition-transform duration-200 ease-out will-change-transform flex items-center justify-center gap-2"
                 >
                   <FiZap size={20} className="md:w-6 md:h-6" />
                   <span>{t.home.hero.ctaTelegram}</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
