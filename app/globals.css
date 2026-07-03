@@ -1,0 +1,669 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-gray-900 antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: theme(fontFamily.sans);
+  }
+
+  /* Slightly nicer default typography */
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out, background 0.2s ease-out;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      rgba(30, 58, 138, 0.9) 0%, 
+      rgba(30, 64, 175, 1) 50%, 
+      rgba(30, 58, 138, 0.9) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    border-radius: 0.75rem 0.75rem 0 0;
+    pointer-events: none;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover {
+    border-color: rgba(30, 58, 138, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2), 0 8px 16px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  }
+
+  .card-gradient {
+    @apply bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out, background 0.2s ease-out;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(30, 64, 175, 0.08) 100%);
+    border-color: rgba(30, 58, 138, 0.2);
+  }
+
+  /* Используем тот же ::before, что и у .card, но не дублируем */
+  .card-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      rgba(30, 58, 138, 0.9) 0%, 
+      rgba(30, 64, 175, 1) 50%, 
+      rgba(30, 58, 138, 0.9) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    border-radius: 0.75rem 0.75rem 0 0;
+    pointer-events: none;
+  }
+
+  .card-gradient:hover::before {
+    opacity: 1;
+  }
+
+  .card-gradient:hover {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(30, 64, 175, 0.15) 100%);
+    border-color: rgba(30, 58, 138, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2), 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Для карточек с бейджами, которые должны выходить за границы */
+  .card-gradient.overflow-visible {
+    overflow: visible;
+    /* Создаем контекст обрезки для полоски */
+    isolation: isolate;
+  }
+
+  /* Убираем псевдоэлемент для карточек с overflow-visible, он будет внутри обрезаемого контейнера */
+  .card-gradient.overflow-visible::before {
+    display: none;
+  }
+
+  /* Псевдоэлемент для синей линии внутри обрезаемого контейнера */
+  .card-strip-container {
+    position: relative;
+  }
+
+  .card-strip-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      rgba(30, 58, 138, 0.9) 0%, 
+      rgba(30, 64, 175, 1) 50%, 
+      rgba(30, 58, 138, 0.9) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    border-radius: 0.75rem 0.75rem 0 0;
+    pointer-events: none;
+  }
+
+  .card-gradient.overflow-visible:hover .card-strip-container::before {
+    opacity: 1;
+  }
+
+  .card-muted {
+    @apply bg-gray-50 border border-gray-200 rounded-2xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold select-none;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    @apply transition-all duration-300 ease-out;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+
+  .btn-primary {
+    @apply btn text-white;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    background: linear-gradient(180deg, rgb(30, 58, 138) 0%, rgb(30, 64, 175) 100%);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.5), 0 2px 4px rgba(15, 23, 42, 0.3);
+    border: none;
+    color: white !important;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, rgb(30, 64, 175) 0%, rgb(15, 23, 42) 100%);
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.6), 0 4px 8px rgba(15, 23, 42, 0.4);
+    transform: translateY(-1px);
+    color: white !important;
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.4);
+    background: linear-gradient(180deg, rgb(15, 23, 42) 0%, rgb(30, 64, 175) 100%);
+  }
+
+  .btn-secondary {
+    @apply btn text-primary-700;
+    background: white;
+    border: 2px solid rgba(14, 165, 233, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(56, 189, 248, 0.08) 100%);
+    border-color: rgba(14, 165, 233, 0.4);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15), 0 2px 4px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    color: rgb(2, 132, 199);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(14, 165, 233, 0.1);
+  }
+
+  .btn-dark {
+    @apply btn bg-gray-900 text-white hover:bg-gray-800;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-dark:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Яркая современная кнопка Telegram */
+  .btn-telegram {
+    @apply btn inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold text-white;
+    background: linear-gradient(135deg, #2AABEE 0%, #229ED9 50%, #1E96C8 100%);
+    background-size: 200% 200%;
+    border: none;
+    box-shadow: 0 10px 30px rgba(42, 171, 238, 0.4), 
+                0 4px 12px rgba(34, 158, 217, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-telegram::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.4), 
+      transparent);
+    transition: left 0.6s ease;
+  }
+
+  .btn-telegram:hover::before {
+    left: 100%;
+  }
+
+  .btn-telegram::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.15) 0%, 
+      transparent 50%, 
+      rgba(255, 255, 255, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-telegram:hover::after {
+    opacity: 1;
+  }
+
+  .btn-telegram:hover {
+    background-position: right center;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(42, 171, 238, 0.5), 
+                0 8px 20px rgba(34, 158, 217, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-telegram:active {
+    transform: translateY(-2px) scale(1);
+    box-shadow: 0 8px 20px rgba(42, 171, 238, 0.4), 
+                0 4px 10px rgba(34, 158, 217, 0.3);
+  }
+
+  /* Вариант для светлого фона - еще ярче */
+  .btn-telegram-light {
+    @apply btn inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold text-white;
+    background: linear-gradient(135deg, #2AABEE 0%, #229ED9 50%, #1E96C8 100%);
+    background-size: 200% 200%;
+    border: none;
+    box-shadow: 0 10px 30px rgba(42, 171, 238, 0.45), 
+                0 4px 12px rgba(34, 158, 217, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-telegram-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.5), 
+      transparent);
+    transition: left 0.6s ease;
+  }
+
+  .btn-telegram-light:hover::before {
+    left: 100%;
+  }
+
+  .btn-telegram-light::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.2) 0%, 
+      transparent 50%, 
+      rgba(255, 255, 255, 0.15) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-telegram-light:hover::after {
+    opacity: 1;
+  }
+
+  .btn-telegram-light:hover {
+    background-position: right center;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(42, 171, 238, 0.55), 
+                0 8px 20px rgba(34, 158, 217, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-telegram-light:active {
+    transform: translateY(-2px) scale(1);
+    box-shadow: 0 8px 20px rgba(42, 171, 238, 0.45), 
+                0 4px 10px rgba(34, 158, 217, 0.35);
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .section-subtitle {
+    @apply text-lg max-w-2xl mx-auto font-semibold relative z-20;
+    color: rgb(17, 24, 39); /* text-gray-900 - максимально темный */
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+
+  .link-primary {
+    @apply inline-flex items-center gap-1 text-primary-700 hover:text-primary-800 font-semibold transition-colors;
+  }
+
+  .icon-bubble {
+    @apply inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(14, 165, 233, 0.18) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: rgb(37, 99, 235);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .icon-bubble:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, rgba(14, 165, 233, 0.25) 100%);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .icon-bubble-gradient {
+    @apply icon-bubble;
+    background: linear-gradient(135deg, rgb(30, 58, 138) 0%, rgb(30, 64, 175) 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(30, 58, 138, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .icon-bubble-gradient:hover {
+    background: linear-gradient(135deg, rgb(30, 64, 175) 0%, rgb(15, 23, 42) 100%);
+    box-shadow: 0 6px 24px rgba(30, 58, 138, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  /* Background pattern for sections */
+  .bg-pattern {
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(14, 165, 233, 0.08) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .bg-pattern-dense {
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(14, 165, 233, 0.06) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  /* Grid pattern for backgrounds */
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-grid-dark {
+    background-image: 
+      linear-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-grid-light {
+    background-image: 
+      linear-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 58, 138, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Decorative gradient overlay */
+  .gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(147, 197, 253, 0.03) 100%);
+    pointer-events: none;
+  }
+
+  /* Glow effect for important elements */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 4px 12px rgba(59, 130, 246, 0.2);
+  }
+
+  .glow-primary:hover {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5), 0 6px 20px rgba(59, 130, 246, 0.3);
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.15) 100%);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: rgb(22, 163, 74);
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.1);
+  }
+
+  /* Stat card with gradient */
+  .stat-card {
+    @apply relative p-6 rounded-2xl;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(14, 165, 233, 0.08) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(14, 165, 233, 0.15) 100%);
+    border-color: rgba(59, 130, 246, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+  }
+
+  /* Step number with gradient */
+  .step-number {
+    @apply inline-flex items-center justify-center w-16 h-16 rounded-full text-2xl font-bold text-white;
+    background: linear-gradient(135deg, rgb(30, 58, 138) 0%, rgb(30, 64, 175) 100%);
+    box-shadow: 0 4px 16px rgba(30, 58, 138, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .step-number:hover {
+    background: linear-gradient(135deg, rgb(37, 99, 235) 0%, rgb(29, 78, 216) 100%);
+    box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+
+  /* Компактный вариант для списков (страница стратегий), адаптивно на мобильных */
+  .step-number.step-number--compact {
+    width: 1.75rem;
+    height: 1.75rem;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    font-size: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .step-number.step-number--compact {
+      width: 2rem;
+      height: 2rem;
+      min-width: 2rem;
+      min-height: 2rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Badge styles */
+  .badge-popular {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold;
+    background: linear-gradient(135deg, rgb(239, 68, 68) 0%, rgb(220, 38, 38) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+    animation: pulse-badge 2s ease-in-out infinite;
+  }
+
+  .badge-recommended {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold;
+    background: linear-gradient(135deg, rgb(34, 197, 94) 0%, rgb(22, 163, 74) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Веб-приложение: анимация генерации сигнала */
+  @keyframes signal-generating {
+    0%, 100% {
+      opacity: 0.7;
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 24px 4px rgba(59, 130, 246, 0.35);
+    }
+  }
+  .signal-generating {
+    animation: signal-generating 1.2s ease-in-out infinite;
+  }
+
+  /* Появление карточки сигнала */
+  @keyframes signal-card-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  .signal-card-enter {
+    animation: signal-card-enter 0.4s ease-out forwards;
+  }
+
+  /* Стилизованные селекты веб-приложения (опции в тёмной теме где поддерживается) */
+  .select-app option {
+    background: theme('colors.slate.800');
+    color: theme('colors.white');
+  }
+
+  /* Shimmer animation for progress bar */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  /* Optimized pulse animation - slower and smoother */
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Hardware acceleration for animated elements */
+  .will-change-transform {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  .will-change-opacity {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+      /* Защита от выделения текста */
+      .no-select {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      
+      /* Защита от контекстного меню */
+      .no-context-menu {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      
+      /* Защита изображений */
+      img {
+        -webkit-user-drag: none;
+        -khtml-user-drag: none;
+        -moz-user-drag: none;
+        -o-user-drag: none;
+        user-drag: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      
+      /* Разрешаем клики по ссылкам с изображениями */
+      a img {
+        pointer-events: auto;
+      }
+      
+      /* Защита от выделения для всех элементов */
+      * {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      
+      /* Исключения для интерактивных элементов */
+      input, textarea, button, a, select {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+      }
+      
+}
+
+
